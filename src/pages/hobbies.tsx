@@ -30,6 +30,7 @@ const isVideo = (filename: string) => /\.(mp4|webm)$/i.test(filename);
  * Muted looping video that only downloads and plays while on screen
  */
 function LazyVideo({ src, label }: { src: string; label: string }) {
+  const poster = src.replace(/\.\w+$/, "-poster.jpg");
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -56,6 +57,7 @@ function LazyVideo({ src, label }: { src: string; label: string }) {
     <video
       ref={ref}
       aria-label={label}
+      poster={poster}
       className="aspect-square w-full object-cover"
       muted
       loop

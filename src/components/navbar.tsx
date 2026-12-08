@@ -25,7 +25,7 @@ function Navbar() {
     }`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[100] border-b border-white/5 bg-[#121212]/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-[100] border-b border-white/5 bg-[#121212]/95">
       <nav className="site-container flex h-[var(--nav-height)] items-center justify-between">
         <Link
           to="/"
