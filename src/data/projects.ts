@@ -68,19 +68,6 @@ export const projects: Project[] = [
       "Developed and tested a quaternion-based multiplicative extended Kalman filter that fused dual IMUs, GPS, barometer, and magnetometer measurements to estimate full 6-DoF state for autonomous rocket guidance in MATLAB/Simulink flight simulation.",
   },
   {
-    slug: "pose-estimation-embedded",
-    category: "EMBEDDED SYSTEMS",
-    title: "Pose Estimation — Embedded",
-    description:
-      "Quaternion-based multiplicative extended Kalman filter implementation on STM32H7 for real-time 6-DoF attitude estimation and autonomous rocket guidance.",
-    tech: "C++ · STM32H7 · IMU · Magnetometer · Barometer",
-    image: "/projects/embedded.jpg",
-    imageFit: "cover",
-    overview:
-      "Ported the MEKF to C++ on an STM32H7 microcontroller for a planned supersonic flight with an anticipated apogee of 10,000 feet. Implemented real-time sensor fusion and state estimation for autonomous rocket guidance using canards for stabilization.",
-    video: "/projects/embedded-demo.mp4",
-  },
-  {
     slug: "esdf-collision-checking",
     category: "ROBOTICS",
     title: "ESDF Implementation",
@@ -93,6 +80,19 @@ export const projects: Project[] = [
       "Applied collision-checking methods using an ESDF to determine obstacle proximity and clearance for robotic systems.",
     presentation:
       "https://docs.google.com/presentation/d/e/2PACX-1vRy-PILR0y6zbEfe7uRxogX8M9GhWSd8Cl5EkrvbHmKKiXlpXVP21mfI2vTsB2444AMTCANvOFbGpsL/pubembed?start=false&loop=false&delayms=3000",
+  },
+  {
+    slug: "pose-estimation-embedded",
+    category: "EMBEDDED SYSTEMS",
+    title: "Pose Estimation — Embedded",
+    description:
+      "Quaternion-based multiplicative extended Kalman filter implementation on STM32H7 for real-time 6-DoF attitude estimation and autonomous rocket guidance.",
+    tech: "C++ · STM32H7 · IMU · Magnetometer · Barometer",
+    image: "/projects/embedded.jpg",
+    imageFit: "cover",
+    overview:
+      "Ported the MEKF to C++ on an STM32H7 microcontroller for a planned supersonic flight with an anticipated apogee of 10,000 feet. Implemented real-time sensor fusion and state estimation for autonomous rocket guidance using canards for stabilization.",
+    video: "/projects/embedded-demo.mp4",
   },
   {
     slug: "allan-variance",
