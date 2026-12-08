@@ -14,9 +14,33 @@ export type Project = {
   overview: string;
   video?: string;
   presentation?: string;
+  /** Standalone interactive HTML (e.g. a Plotly export) loaded on demand */
+  interactive?: {
+    src: string;
+    title: string;
+    description: string;
+  };
 };
 
 export const projects: Project[] = [
+  {
+    slug: "endoscopic-3d-reconstruction",
+    category: "PERCEPTION",
+    title: "Endoscopic 3D Stomach Reconstruction",
+    description:
+      "Metric structure-from-motion for endoscopy, combining structured-light depth with feature matching to reconstruct the stomach in 3D and estimate its volume.",
+    tech: "Python · OpenCV · NumPy · Plotly · Raspberry Pi",
+    image: "/projects/endoscopy.jpg",
+    imageFit: "contain",
+    overview:
+      "Working with FuTURE and Boston Scientific, I'm building software that combines structured-light depth estimation with feature matching to produce metric structure-from-motion during endoscopic procedures, reconstructing the stomach in 3D and estimating its volume. I tested it on a Raspberry Pi and light-array prototype that simulates an endoscopic procedure, reconstructing and estimating volumes to within 4% error despite complex surface geometry on reflective material.",
+    interactive: {
+      src: "/projects/endoscopy-cloud-3d.html",
+      title: "Stitched laser point cloud",
+      description:
+        "Laser points from 10 camera frames stitched into one metric cloud from a bowl test. Drag to rotate, scroll to zoom, and use the sliders to step through the frames and camera path.",
+    },
+  },
   {
     slug: "gaussian-splat-esdf",
     category: "PERCEPTION",
