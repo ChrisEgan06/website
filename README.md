@@ -17,10 +17,16 @@ npm run lint
 
 - `src/pages/` — one file per route (`/`, `/projects`, `/projects/:slug`, `/experience`, `/hobbies`, 404)
 - `src/data/projects.ts` — all project content (grid + detail pages)
-- `src/pages/experience.tsx` — experience entries (keep in sync with the résumé)
+- `src/data/experience.ts` — experience entries (keep in sync with the résumé)
 - `src/config/constants.ts` — name, contact links, nav links
 - `public/resume.pdf` — the résumé linked from the home page
 - `public/hobbies/`, `public/projects/` — images and videos
+
+## AI / crawler files
+
+`/llms.txt` and `/sitemap.xml` are generated at build time by `seo-files.ts` from
+`src/data/` and `src/config/constants.ts`, so they update automatically when
+projects or experience change. `public/robots.txt` allows all crawlers.
 
 ## Adding media
 

@@ -5,6 +5,7 @@
 
 export const SITE_CONFIG = {
   name: "Christopher Egan",
+  url: "https://www.chris-egan.dev",
   subtitle: "Computer Science & Robotics Engineering @ WPI",
 };
 
