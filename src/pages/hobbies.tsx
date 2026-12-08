@@ -1,65 +1,94 @@
+import { useEffect, useRef } from "react";
+import PageHeader from "../components/page-header";
+
 /**
  * Hobbies page
- * Photo and video gallery from the hobbies folder
+ * Photo and video gallery from public/hobbies
  */
-
-const mediaFiles = [
-  "squeezesummit.JPG",
-  "squeeze.JPG",
-  "approach.JPG",
-  "peanut.JPG",
-  "moon.JPG",
-  "tryod_send.mov",
-  "waterfall.JPG",
-  "pad.JPG",
-  "evilblubs.JPG",
-  "del.JPG",
-  "beach.jpg",
-  "bb.mov",
-  "tanamy.JPG",
-  "billsblubs.jpg",
-  "back.jpg",
-  "beach2.JPG",
+const media = [
+  { file: "squeezesummit.jpg", alt: "View over a forested valley from a summit" },
+  { file: "squeeze.jpg", alt: "Sandstone cliff face with pine trees" },
+  { file: "approach.jpg", alt: "Hiking along a rocky creek in the woods" },
+  { file: "peanut.jpg", alt: "Small curly-haired dog standing in a kitchen" },
+  { file: "moon.jpg", alt: "Full moon against a black sky" },
+  { file: "tryod_send.mp4", alt: "Bouldering video" },
+  { file: "waterfall.jpg", alt: "Tall waterfall over layered rock" },
+  { file: "pad.jpg", alt: "Carrying a crash pad down a forest trail" },
+  { file: "evilblubs.jpg", alt: "Wet curly-haired dog mid bath" },
+  { file: "del.jpg", alt: "River winding through a green gorge" },
+  { file: "beach.jpg", alt: "Footprints in the sand at sunset" },
+  { file: "bb.mp4", alt: "Bouldering video" },
+  { file: "tanamy.jpg", alt: "Clouds rolling over a mountain valley" },
+  { file: "billsblubs.jpg", alt: "Curly-haired dog in a blue sweater" },
+  { file: "back.jpg", alt: "Sitting on a rock ledge overlooking a forest" },
+  { file: "beach2.jpg", alt: "Sun setting over ocean waves" },
 ];
 
-const isVideo = (filename: string) => {
-  const videoExtensions = [".MOV", ".mp4", ".webm", ".ogg"];
-  return videoExtensions.some((ext) =>
-    filename.toLowerCase().endsWith(ext.toLowerCase())
+const isVideo = (filename: string) => /\.(mp4|webm)$/i.test(filename);
+
+/**
+ * Muted looping video that only downloads and plays while on screen
+ */
+function LazyVideo({ src, label }: { src: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!video.src) video.src = src;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [src]);
+
+  return (
+    <video
+      ref={ref}
+      aria-label={label}
+      className="aspect-square w-full object-cover"
+      muted
+      loop
+      playsInline
+      preload="none"
+    />
   );
-};
+}
 
 function Hobbies() {
   return (
-    <main className="min-h-screen py-12 text-slate-100 page-fade">
+    <main className="page-main page-fade">
+      <title>Hobbies · chris-egan</title>
       <div className="site-container">
-        <header className="mb-14 border-b border-white/10 pb-8">
-          <h1 className="wallpoet-font mt-3 text-4xl text-white sm:text-5xl">
-            Hobbies
-          </h1>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 text-justify">
-            Things I enjoy outside of engineering.
-          </p>
-        </header>
+        <PageHeader
+          title="Hobbies"
+          description="Things I enjoy outside of engineering."
+        />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {mediaFiles.map((filename, index) => (
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {media.map(({ file, alt }) => (
             <div
-              key={index}
+              key={file}
               className="overflow-hidden rounded border border-white/10 bg-white/[0.025] transition-transform duration-300 hover:scale-[1.02]"
             >
-              {isVideo(filename) ? (
-                <video
-                  src={`/hobbies/${filename}`}
-                  className="aspect-square w-full object-cover"
-                  autoPlay
-                  muted
-                  loop
-                />
+              {isVideo(file) ? (
+                <LazyVideo src={`/hobbies/${file}`} label={alt} />
               ) : (
                 <img
-                  src={`/hobbies/${filename}`}
-                  alt="Hobby photo"
+                  src={`/hobbies/${file}`}
+                  alt={alt}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-square w-full object-cover"
                 />
               )}

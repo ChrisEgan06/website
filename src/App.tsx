@@ -4,6 +4,7 @@ import Projects from "./pages/projects";
 import Experience from "./pages/experience";
 import Hobbies from "./pages/hobbies";
 import ProjectDetail from "./pages/project-detail";
+import NotFound from "./pages/not-found";
 import Navbar from "./components/navbar";
 import { Analytics } from "@vercel/analytics/react"
 
@@ -22,6 +23,7 @@ function App() {
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/experience" element={<Experience />} />
         <Route path="/hobbies" element={<Hobbies />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );

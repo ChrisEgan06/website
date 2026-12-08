@@ -1,59 +1,56 @@
+import PageHeader from "../components/page-header";
+
 /**
  * Experience page
- * Displays a chronological list of current work experiences
+ * Chronological list of current roles (keep in sync with public/resume.pdf)
  */
 const experiences = [
   {
     date: "AUG 2026 — PRESENT",
-    role: "Research Assistant",
-    organization: "FuTURE",
+    role: "Research Engineer",
+    organization: "FuTURE with Boston Scientific",
     description:
-      "Working on robotics research involving perception, simulation, and autonomous systems.",
+      "Building software that combines structured-light depth estimation with feature matching for metric structure-from-motion in endoscopic procedures, reconstructing the stomach in 3D and estimating its volume. On a Raspberry Pi and light-array prototype, volume estimates land within 4% error despite complex, reflective surfaces.",
   },
   {
     date: "FEB 2026 — PRESENT",
     role: "Perception & Machine Learning Engineer",
-    organization: "PeAR",
+    organization: "PeAR — Perception and Autonomous Robotics Lab",
     description:
-      "Working on perception and machine learning systems for autonomous robotics, with a focus on computer vision, 3D environments, and simulation.",
+      "Designed a pipeline that fuses IMU, Vicon, RGB and depth data into a metric Gaussian splat and a Euclidean Signed Distance Field with 32 mm precision for collision detection and path planning. Integrated both into a reinforcement learning platform to generate photorealistic RGB, depth and event-camera observations for drone obstacle avoidance, and generated ESDF paths a quadcopter flew without collisions using a dual-quaternion NMPC controller — part of a Best MQP finalist capstone.",
   },
   {
     date: "AUG 2025 — PRESENT",
-    role: "Guidance, Navigation & Control",
-    organization: "HPRC",
+    role: "Guidance, Navigation & Control Lead",
+    organization: "WPI High Powered Rocketry Club",
     description:
-      "Working on guidance, navigation, and control systems for high-power rocketry, including state estimation and embedded flight systems.",
+      "Led the 12-person GNC team (Mar–Aug 2026). Developed a quaternion-based multiplicative extended Kalman filter fusing dual IMUs, GPS, barometer and magnetometer for full 6-DoF state estimation, then ported it to C++ on an STM32H7 running at 40 Hz for a planned supersonic, 10,000 ft flight with canard stabilization. Characterized sensor noise with Allan variance analysis on 7 hours of recorded data.",
   },
 ];
 
 function Experience() {
   return (
-    <main className="min-h-screen py-12 text-slate-100 page-fade">
+    <main className="page-main page-fade">
+      <title>Experience · chris-egan</title>
       <div className="site-container">
-        <header className="mb-14 border-b border-white/10 pb-8">
-          <h1 className="wallpoet-font mt-3 text-4xl text-white sm:text-5xl">
-            Experience
-          </h1>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 text-justify">
-            Things I'm currently working on.
-          </p>
-        </header>
+        <PageHeader
+          title="Experience"
+          description="Things I'm currently working on."
+        />
 
         <section>
           {experiences.map((experience, index) => (
             <article
               key={`${experience.organization}-${experience.role}`}
-              className={`grid gap-6 py-9 sm:grid-cols-[180px_1fr] ${
+              className={`grid gap-3 py-9 sm:grid-cols-[180px_1fr] sm:gap-6 ${
                 index !== experiences.length - 1
                   ? "border-b border-white/8"
                   : ""
               }`}
             >
-              <div>
-                <p className="font-mono text-xs tracking-wide text-slate-500">
-                  {experience.date}
-                </p>
-              </div>
+              <p className="font-mono text-xs tracking-wide text-slate-500">
+                {experience.date}
+              </p>
 
               <div>
                 <h2 className="text-xl font-medium text-white">
@@ -62,7 +59,7 @@ function Experience() {
                 <p className="mt-1 text-sm text-cyan-300/80">
                   {experience.organization}
                 </p>
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 text-justify">
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">
                   {experience.description}
                 </p>
               </div>
